@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e941525d70006428e5aec7b2a5ea1d, type: 3}
+  m_Name: 8.peach
+  m_EditorClassIdentifier: 
+  fruitID: 7
+  fruitName: Peach
+  fruitSize: 0.5
+  fuitColor: {r: 1, g: 0.50980395, b: 0.32156864, a: 1}
+  fruitPrefabs: {fileID: 6754475299461398050, guid: 126bcd0685f8f484eba52f58588325c6, type: 3}

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36e941525d70006428e5aec7b2a5ea1d, type: 3}
+  m_Name: 1.cherry
+  m_EditorClassIdentifier: 
+  fruitID: 0
+  fruitName: 
+  fruitSize: 0.1
+  fuitColor: {r: 0.8078432, g: 0.3137255, b: 0.40784317, a: 1}
+  fruitPrefabs: {fileID: 4655719496809085593, guid: 7206bcfa72be432429138065ec719d54, type: 3}
