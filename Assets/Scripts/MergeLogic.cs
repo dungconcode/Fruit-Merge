@@ -29,7 +29,7 @@ public class MergeLogic : MonoBehaviour
         SpriteRenderer sr = effect.GetComponent<SpriteRenderer>();
         sr.color = fruit_Datas[fruitID].fuitColor;
         audioManager.PlaySFX(audioManager.merge);
-        yield return new WaitForSeconds(0.01f);
+        yield return new WaitForSeconds(0.04f);
         GameObject New_fruit = Instantiate(fruit_Datas[fruitID].fruitPrefabs, spawnPos, Quaternion.identity);
         Rigidbody2D rb = New_fruit.GetComponent<Rigidbody2D>();
         rb.velocity = Vector2.zero;

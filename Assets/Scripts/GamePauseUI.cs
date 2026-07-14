@@ -8,6 +8,8 @@ public class GamePauseUI : MonoBehaviour
     [SerializeField] private GameObject gamePausePanel;
     [SerializeField] private GameObject blackBG;
 
+
+
     private void Start()
     {
         gamePausePanel.SetActive(false);
@@ -18,6 +20,7 @@ public class GamePauseUI : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         gamePausePanel.SetActive(false);
         blackBG.SetActive(false);
+        Debug.Log(GameManager.isGamePaused);
     }
     public void GoToHome()
     {

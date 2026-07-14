@@ -16,13 +16,15 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] GameObject goldBG;
     [SerializeField] private Text priceText;
 
+    private bool isShowingBonus = false;
+
     private Vector3 sizeTarget = new Vector3(1, 1, 1);
     public int Score { get { return score; } }
 
     private void Start()
     {
         Instance = this;
-        highScore = PlayerPrefs.GetInt("HighScore: ", 0);
+        highScore = PlayerPrefs.GetInt("HighScore", 0);
         UpdateUI();
         bonusBG.SetActive(false);
         bonusBG.transform.localScale = Vector3.zero;
@@ -44,9 +46,10 @@ public class ScoreManager : MonoBehaviour
         score += addScore;
         tmpScore += addScore;
 
-        if (tmpScore >= 500)
+        if (tmpScore >= 500 && !isShowingBonus)
         {
-           StartCoroutine(DelayBonusBG());
+            isShowingBonus = true;
+            StartCoroutine(DelayBonusBG());
         }
 
         if (score > highScore)
@@ -76,16 +79,17 @@ public class ScoreManager : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
         goldBG.SetActive(true);
         priceText.text = GoldManager.Instance.gold.ToString();
-
     }
     private IEnumerator DelayCancleBonus()
     {
-        GoldManager.Instance.AddGold(50);
+        GoldManager.Instance.AddGold(2000);
+        priceText.text = GoldManager.Instance.gold.ToString();
         tmpScore -= 500;
         yield return new WaitForSeconds(0.5f);
         bonusBG.SetActive(false);
         blackBG.SetActive(false);
         goldBG.SetActive(false);
+        isShowingBonus = false;
         GameManager.GamePause(false);
     }
     public void ConfirmGold()

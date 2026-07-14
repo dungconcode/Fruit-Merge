@@ -4,9 +4,12 @@ using UnityEngine;
 public class ShakePowerUp : MonoBehaviour
 {
     public int count;
-
+    public BoxCollider2D topCollider;
     [SerializeField] private BuyPowerUpManager buyManager;
-
+    private void Start()
+    {
+        topCollider.enabled = false;
+    }
     public void Click()
     {
         if (count <= 0)
@@ -21,6 +24,7 @@ public class ShakePowerUp : MonoBehaviour
 
     IEnumerator Shake()
     {
+        topCollider.enabled = true;
         GameManager.GamePause(true);
 
         float force = 5;
@@ -40,6 +44,7 @@ public class ShakePowerUp : MonoBehaviour
         count--;
 
         GameManager.GamePause(false);
+        topCollider.enabled = false;
     }
 
     void AddForce(Vector2 force)

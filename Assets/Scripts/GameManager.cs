@@ -15,6 +15,14 @@ public class GameManager : MonoBehaviour
     public static bool isLevelUpFruit { get; private set; }
 
     public static List<Fruit> fruits = new List<Fruit>();
+
+    private void Awake()
+    {
+        isGamePaused = false;
+        isGameOver = false;
+        isLevelUpFruit = false;
+        isBoomerClicked = false;
+    }
     public static void GameOver()
     {
         if(isGameOver) return;
