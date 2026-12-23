@@ -58,15 +58,25 @@ public class FruitPreview : MonoBehaviour
             if (capDrop)
             {
                 FollowPlayer();
-                if (Input.GetMouseButtonUp(0))
+                if (Input.touchCount > 0)
                 {
-                    if (ignoreNextRelease)
+                    Touch touch = Input.GetTouch(0);
+                    if(touch.phase == TouchPhase.Ended)
                     {
-                        ignoreNextRelease = false;
-                        return;
+                        if (ignoreNextRelease)
+                        {
+                            ignoreNextRelease = false;
+                            return;
+                        }
+                        StartCoroutine(DelayToDropFruit());
                     }
+                    //if (ignoreNextRelease)
+                    //{
+                    //    ignoreNextRelease = false;
+                    //    return;
+                    //}
 
-                    StartCoroutine(DelayToDropFruit());
+                    //StartCoroutine(DelayToDropFruit());
                 }
             }
         }

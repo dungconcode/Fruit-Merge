@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 public class PlayerMove : MonoBehaviour
 {
 
-    private void FixedUpdate()
+    private void Update()
     {
         if(GameManager.isGameOver || GameManager.isGamePaused || GameManager.isBoomerClicked || GameManager.isLevelUpFruit) return;
         if (EventSystem.current != null)
